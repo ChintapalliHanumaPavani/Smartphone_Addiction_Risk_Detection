@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smartphone Addiction Risk Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>Smartphone Addiction Risk Detection</h1>
+      <p>Enter your daily phone usage to estimate your smartphone addiction risk level.</p>
+    </header>
+
+    <!-- Risk level guide block -->
+    <section class="card" style="margin-bottom: 1rem; padding: 1rem;">
+      <h2 style="font-size: 1rem; margin-top: 0;">Addiction risk guide</h2>
+      <ul style="font-size: 0.85rem; color: #9ca3af; padding-left: 1.1rem; margin-bottom: 0;">
+        <li><strong>Low Risk:</strong> Daily ≤ 3 hrs, Social+Gaming ≤ 2 hrs, Unlocks ≤ 40, Night use = 0, Feeling = Normal.</li>
+        <li><strong>Medium Risk:</strong> Mix of low and high values (does not fit clearly into Low or High).</li>
+        <li><strong>High Risk:</strong> Daily ≥ 8 hrs, Social+Gaming ≥ 5 hrs, Unlocks ≥ 150, Night ≥ 1.5 hrs, Feeling = Strong.</li>
+      </ul>
+    </section>
+
+    <main class="card">
+      <form id="prediction-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="daily">Daily Screen Time (hrs/day)</label>
+            <input type="number" step="0.1" id="daily" name="daily" required />
+          </div>
+
+          <div class="form-group">
+            <label for="social">Social Media / Entertainment (hrs/day)</label>
+            <input type="number" step="0.1" id="social" name="social" required />
+          </div>
+
+          <div class="form-group">
+            <label for="education">Study / Work (hrs/day)</label>
+            <input type="number" step="0.1" id="education" name="education" required />
+          </div>
+
+          <div class="form-group">
+            <label for="gaming">Gaming (hrs/day)</label>
+            <input type="number" step="0.1" id="gaming" name="gaming" required />
+          </div>
+
+          <div class="form-group">
+            <label for="checks">Phone Unlocks per Day</label>
+            <input type="number" id="checks" name="checks" required />
+          </div>
+
+          <div class="form-group">
+            <label for="night">Night-time Usage (hrs before sleep)</label>
+            <input type="number" step="0.1" id="night" name="night" required />
+          </div>
+
+          <div class="form-group">
+            <label for="urge">Self Feeling</label>
+            <select id="urge" name="urge" required>
+              <option value="normal">Normal</option>
+              <option value="slight">Slight urge</option>
+              <option value="strong">Strong urge</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Predict Risk</button>
+      </form>
+
+      <section id="result" class="result hidden">
+        <h2>Your smartphone addiction risk</h2>
+        <p class="risk-label"><span id="risk-label">—</span></p>
+        <p class="confidence">Confidence: <span id="confidence">—</span>%</p>
+
+        <div id="advice" class="advice-text"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>Disclaimer: This tool is for educational purposes only and not a medical diagnosis.</small>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
