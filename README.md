@@ -42,14 +42,49 @@ The system focuses on **digital wellbeing** and helps users understand whether t
 ---
 
 ## How to Run
+Clone project and open folder
+git clone https://github.com/<your-username>/Smartphone_Addiction_Risk_Detection.git
+cd Smartphone_Addiction_Risk_Detection
 
-1. Clone the repository  
-2. Create and activate a virtual environment  
-3. Install required dependencies  
-4. Add dataset to the data folder  
-5. Train the model (one time)  
-6. Start the Flask server  
-7. Open the app in browser
+Create and activate virtual environment
+python -m venv venv
+
+
+Windows (PowerShell):
+
+venv\Scripts\Activate.ps1
+
+
+macOS / Linux:
+
+source venv/bin/activate
+
+Install dependencies
+pip install -r requirements.txt
+
+Add dataset
+
+Download the teen smartphone addiction dataset from Kaggle and place it in:
+
+data/teen_phone_addiction_dataset.csv
+
+Train the model (run once)
+python -m app.train_model
+
+
+This creates the trained model and scaler inside the model folder.
+
+Start the web app
+python -m app.server
+
+Open in browser
+
+Go to:
+
+http://127.0.0.1:5000
+
+
+Fill the form → click Predict Risk to see the result.
 
 ---
 
